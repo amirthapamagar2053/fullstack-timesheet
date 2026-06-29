@@ -1,0 +1,105 @@
+<div class="dashboard-page">
+  <section class="top-grid" aria-label="Dashboard summary and filters">
+
+    <!-- Summary Cards -->
+    <div class="summary-grid">
+
+      <article class="metric-card">
+        <div class="metric-label">
+          <span class="metric-icon">
+            <span class="material-symbols-outlined">pending</span>
+          </span>
+          <span>PENDING REVIEW</span>
+        </div>
+        <div class="metric-value" id="pendingCount">0</div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-label">
+          <span class="metric-icon">
+            <span class="material-symbols-outlined">schedule</span>
+          </span>
+          <span>TOTAL HOURS</span>
+        </div>
+        <div class="metric-value" id="totalHours">0</div>
+      </article>
+
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-card">
+
+      <div class="filter-group">
+        <label>Date Range</label>
+
+        <div class="filter-field">
+          <span class="material-symbols-outlined filter-icon">calendar_today</span>
+
+          <span id="dateRangeValue">Oct 1 - Oct 15, 2023</span>
+
+          <span class="material-symbols-outlined dropdown">expand_more</span>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Status</label>
+
+        <div class="filter-field">
+          <span id="statusValue">Pending</span>
+
+          <span class="material-symbols-outlined dropdown">expand_more</span>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Project</label>
+
+        <div class="filter-field">
+          <span id="projectValue">All Projects</span>
+
+          <span class="material-symbols-outlined dropdown">expand_more</span>
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <button class="filter-link-button" type="button">Clear</button>
+        <button class="filter-apply-button" type="button">Filter</button>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Table -->
+  <section class="table-card">
+    <table class="approval-table">
+      <thead>
+        <tr>
+          <th>Period</th>
+          <th>Employee Name</th>
+          <th>Project</th>
+          <th>Hours</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="tableBody">
+        <!-- Dynamic rows inserted by JavaScript -->
+      </tbody>
+    </table>
+
+    <div class="table-footer">
+      <span id="recordRange">Showing 0-0 of 0 records</span>
+      <div class="table-pagination">
+        <button type="button" class="pagination-button" aria-label="Previous page">
+          <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+        <span id="pageRange">Page 1 of 1</span>
+        <button type="button" class="pagination-button" aria-label="Next page">
+          <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>

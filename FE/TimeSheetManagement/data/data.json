@@ -1,0 +1,33 @@
+{
+  "summary": {
+    "pendingReview": 24,
+    "totalHours": 960,
+    "dateRange": "Oct 1 - Oct 15",
+    "statusFilter": "Pending",
+    "projectFilter": "All Projects",
+    "totalRecords": 24
+  },
+  "records": [
+    {
+      "period": "Oct 1 - Oct 15",
+      "employee": "Sarah Jenkins",
+      "project": "Project Apollo",
+      "hours": 80,
+      "status": "Pending"
+    },
+    {
+      "period": "Oct 1 - Oct 15",
+      "employee": "Marcus Chen",
+      "project": "Q4 Marketing",
+      "hours": 82.5,
+      "status": "Pending"
+    },
+    {
+      "period": "Oct 1 - Oct 15",
+      "employee": "Elena Rostova",
+      "project": "Internal R&D",
+      "hours": 72,
+      "status": "Returned"
+    }
+  ]
+}

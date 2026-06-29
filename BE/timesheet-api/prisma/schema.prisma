@@ -1,0 +1,70 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  employee
+  supervisor
+}
+
+enum TimesheetStatus {
+  Draft
+  Submitted
+  Approved
+  Returned
+}
+
+enum LeaveType {
+  Sick_Leave
+  Annual_Leave
+  Emergency_Leave
+}
+
+model User {
+  id                     String        @id @default(uuid())
+  email                  String        @unique
+  password               String
+  name                   String
+  role                   Role          @default(employee)
+  supervisorId           String?
+  supervisor             User?         @relation("SupervisorEmployees", fields: [supervisorId], references: [id])
+  subordinates           User[]        @relation("SupervisorEmployees")
+  timesheetsAsEmployee   Timesheet[]   @relation("EmployeeTimesheets")
+  timesheetsAsSupervisor Timesheet[]   @relation("SupervisorTimesheets")
+  approvalLogs           ApprovalLog[]
+  createdAt              DateTime      @default(now())
+}
+
+model Timesheet {
+  id                String          @id @default(uuid())
+  employeeId        String
+  employee          User            @relation("EmployeeTimesheets", fields: [employeeId], references: [id])
+  supervisorId      String
+  supervisor        User            @relation("SupervisorTimesheets", fields: [supervisorId], references: [id])
+  recordDate        DateTime        @db.Date
+  projectDepartment String?         @db.VarChar(100)
+  taskDescription   String
+  hoursWorked       Decimal         @db.Decimal(4, 2)
+  leaveType         LeaveType?
+  remarks           String?
+  status            TimesheetStatus @default(Draft)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  approvalLogs      ApprovalLog[]
+}
+
+model ApprovalLog {
+  id          String    @id @default(uuid())
+  timesheetId String
+  timesheet   Timesheet @relation(fields: [timesheetId], references: [id])
+  action      String
+  actorId     String
+  actor       User      @relation(fields: [actorId], references: [id])
+  comments    String?
+  createdAt   DateTime  @default(now())
+}

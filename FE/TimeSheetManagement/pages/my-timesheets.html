@@ -1,0 +1,56 @@
+<div class="dashboard-page">
+  <section class="top-grid" aria-label="My Timesheets summary">
+    <div class="summary-grid">
+
+      <article class="metric-card">
+        <div class="metric-label">
+          <span class="metric-icon">
+            <span class="material-symbols-outlined">assignment</span>
+          </span>
+          <span>TOTAL</span>
+        </div>
+        <div class="metric-value" id="myTotalCount">0</div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-label">
+          <span class="metric-icon">
+            <span class="material-symbols-outlined">pending</span>
+          </span>
+          <span>SUBMITTED</span>
+        </div>
+        <div class="metric-value" id="myPendingCount">0</div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-label">
+          <span class="metric-icon">
+            <span class="material-symbols-outlined">check_circle</span>
+          </span>
+          <span>APPROVED</span>
+        </div>
+        <div class="metric-value" id="myApprovedCount">0</div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="table-card">
+    <table class="approval-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Project</th>
+          <th>Hours</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="myTableBody">
+      </tbody>
+    </table>
+    <div class="table-footer">
+      <span id="myRecordRange">Showing 0 records</span>
+    </div>
+  </section>
+</div>
