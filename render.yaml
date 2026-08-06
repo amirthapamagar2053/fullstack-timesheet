@@ -1,7 +1,9 @@
-# DIRECT_URL is set manually in the Render dashboard rather than provisioned here:
-# the free tier allows only one Postgres per workspace, and this workspace already
-# has one. Paste that database's connection string into the timesheet-api service
-# (use the external URL if it lives in a different region than this service).
+# DIRECT_URL is set manually in the Render dashboard rather than provisioned here.
+# The free tier allows one Postgres per workspace, and that slot is taken by
+# inventory-db (used by the fullstack-inventory project). This service therefore
+# points at a separate `timesheet` database created on that same instance, which
+# keeps its own _prisma_migrations and leaves inventory's tables untouched.
+# Note: that instance is on the free plan and expires 2026-09-05.
 services:
   - type: web
     name: timesheet-api
