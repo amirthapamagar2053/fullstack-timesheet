@@ -1,0 +1,28 @@
+databases:
+  - name: timesheet-db
+    databaseName: timesheet
+    user: timesheet
+    plan: free
+    region: oregon
+
+services:
+  - type: web
+    name: timesheet-api
+    runtime: node
+    rootDir: BE/timesheet-api
+    plan: free
+    region: oregon
+    healthCheckPath: /api/docs
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && npm run start:prod
+    envVars:
+      - key: DIRECT_URL
+        fromDatabase:
+          name: timesheet-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: NODE_VERSION
+        value: 20.19.0
