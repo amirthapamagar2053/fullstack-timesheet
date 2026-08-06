@@ -1,10 +1,7 @@
-databases:
-  - name: timesheet-db
-    databaseName: timesheet
-    user: timesheet
-    plan: free
-    region: oregon
-
+# DIRECT_URL is set manually in the Render dashboard rather than provisioned here:
+# the free tier allows only one Postgres per workspace, and this workspace already
+# has one. Paste that database's connection string into the timesheet-api service
+# (use the external URL if it lives in a different region than this service).
 services:
   - type: web
     name: timesheet-api
@@ -17,9 +14,7 @@ services:
     startCommand: npx prisma migrate deploy && npm run start:prod
     envVars:
       - key: DIRECT_URL
-        fromDatabase:
-          name: timesheet-db
-          property: connectionString
+        sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_EXPIRES_IN
