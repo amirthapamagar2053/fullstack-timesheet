@@ -1,7 +1,7 @@
 async function apiFetch(path, options = {}) {
   const token = localStorage.getItem('access_token');
   try {
-    const res = await fetch(`http://localhost:3001${path}`, {
+    const res = await fetch(`https://timesheet-api-ux88.onrender.com${path}`, {
       ...options,
       headers: {
         'Content-Type': 'application/json',
